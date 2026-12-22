@@ -73,10 +73,15 @@ jobs:
       - name: Setup Node for GitHub Packages
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: "24.24.0"
           registry-url: https://npm.pkg.github.com
           scope: "@ndt-digital"
           cache: npm
+
+      - name: Validate runtime version
+        run: |
+          node --version
+          test "$(node --version)" = "v24.24.0"
 
       - name: Sync package version with release tag
         shell: bash
